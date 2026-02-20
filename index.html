@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudyFlow Pro</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+ </head>
+ <body class="h-full bg-slate-900 text-white overflow-auto">
+  <div id="app" class="h-full w-full">
+  <!-- mobile menu button (phone only) -->
+  <button id="mobile-menu-btn" class="absolute top-4 left-4 z-[200] p-2 rounded bg-indigo-500/50 hidden">
+    <!-- three bars icon -->
+    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <!-- Login Page -->
+   <div id="login-page" class="h-full w-full wallpaper-1 flex items-center justify-center p-4">
+    <div class="w-full max-w-md">
+     <div class="text-center mb-8">
+      <div class="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 mb-4 animate-float">
+       <svg class="w-10 h-10" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+       </svg>
+      </div>
+      <h1 id="login-title" class="heading-font text-4xl font-bold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">StudyFlow Pro</h1>
+      <p class="text-slate-400 mt-2">Master your focus, achieve your goals</p>
+     </div>
+     <div class="glass-card rounded-3xl p-8">
+      <div id="login-form" class="space-y-6">
+       <h2 class="text-2xl font-semibold text-center mb-6">Welcome Back</h2>
+       <div><label class="block text-sm text-slate-300 mb-2">Email or Username</label> <input type="text" id="login-email" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-indigo-500 focus:outline-none transition" placeholder="Enter your email">
+       </div>
+       <div><label class="block text-sm text-slate-300 mb-2">Password</label> <input type="password" id="login-password" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-indigo-500 focus:outline-none transition" placeholder="Enter your password">
+       </div>
+       <div class="flex items-center justify-between text-sm"><label class="flex items-center gap-2 cursor-pointer"> <input type="checkbox" class="w-4 h-4 rounded border-white/20 bg-white/10 text-indigo-500 focus:ring-indigo-500"> <span class="text-slate-300">Remember me</span> </label> <button class="text-indigo-400 hover:text-indigo-300 transition">Forgot password?</button>
+       </div><button onclick="handleLogin()" class="w-full py-4 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 font-semibold hover:opacity-90 transition transform hover:scale-[1.02]"> Sign In </button>
+       <div class="relative my-6">
+        <div class="absolute inset-0 flex items-center">
+         <div class="w-full border-t border-white/20"></div>
+        </div>
+        <div class="relative flex justify-center text-sm"><span class="px-4 bg-transparent text-slate-400">Or continue with</span>
+        </div>
+       </div>
+       <div class="grid grid-cols-3 gap-3"><button class="flex items-center justify-center py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">
+         <svg class="w-5 h-5" viewbox="0 0 24 24" fill="currentColor">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4" /><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853" /><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05" /><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
+         </svg></button> <button class="flex items-center justify-center py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+         </svg></button> <button class="flex items-center justify-center py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">
+         <svg class="w-5 h-5" fill="currentColor" viewbox="0 0 24 24">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+         </svg></button>
+       </div>
+       <p class="text-center text-slate-400 mt-6">Don't have an account? <button onclick="showRegister()" class="text-indigo-400 hover:text-indigo-300 font-medium transition">Create one</button></p>
+      </div>
+      <div id="register-form" class="space-y-6 hidden">
+       <h2 class="text-2xl font-semibold text-center mb-6">Create Account</h2>
+       <div class="grid grid-cols-2 gap-4">
+        <div><label class="block text-sm text-slate-300 mb-2">First Name</label> <input type="text" id="reg-firstname" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-indigo-500 focus:outline-none transition" placeholder="John">
+        </div>
+        <div><label class="block text-sm text-slate-300 mb-2">Last Name</label> <input type="text" id="reg-lastname" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-indigo-500 focus:outline-none transition" placeholder="Doe">
+        </div>
+       </div>
+       <div><label class="block text-sm text-slate-300 mb-2">Email</label> <input type="email" id="reg-email" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-indigo-500 focus:outline-none transition" placeholder="john@example.com">
+       </div>
+       <div><label class="block text-sm text-slate-300 mb-2">Username</label> <input type="text" id="reg-username" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-indigo-500 focus:outline-none transition" placeholder="Choose a username">
+       </div>
+       <div><label class="block text-sm text-slate-300 mb-2">Password</label> <input type="password" id="reg-password" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-indigo-500 focus:outline-none transition" placeholder="Create a strong password">
+       </div>
+       <div><label class="block text-sm text-slate-300 mb-2">Study Goal</label> <select id="reg-goal" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-indigo-500 focus:outline-none transition"> <option value="exam" class="bg-slate-800">Exam Preparation</option> <option value="skill" class="bg-slate-800">Skill Development</option> <option value="language" class="bg-slate-800">Language Learning</option> <option value="academic" class="bg-slate-800">Academic Studies</option> <option value="professional" class="bg-slate-800">Professional Development</option> </select>
+       </div>
+       <div><label class="block text-sm text-slate-300 mb-2">Daily Study Target (hours)</label> <input type="range" id="reg-target" min="1" max="12" value="4" class="w-full" oninput="document.getElementById('target-display').textContent = this.value + ' hours'">
+        <p id="target-display" class="text-center text-indigo-400 mt-2">4 hours</p>
+       </div><label class="flex items-center gap-3 cursor-pointer"> <input type="checkbox" class="w-5 h-5 rounded border-white/20 bg-white/10 text-indigo-500 focus:ring-indigo-500"> <span class="text-sm text-slate-300">I agree to the Terms of Service and Privacy Policy</span> </label> <button onclick="handleRegister()" class="w-full py-4 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 font-semibold hover:opacity-90 transition transform hover:scale-[1.02]"> Create Account </button>
+       <p class="text-center text-slate-400">Already have an account? <button onclick="showLogin()" class="text-indigo-400 hover:text-indigo-300 font-medium transition">Sign in</button></p>
+      </div>
+     </div>
+    </div>
+   </div><!-- Main Dashboard -->
+   <div id="dashboard-page" class="h-full w-full hidden">
+    <div class="flex h-full"><!-- Sidebar -->
+     <aside id="sidebar" class="w-64 dark-glass flex flex-col h-full shrink-0">
+      <div class="p-6 border-b border-white/10">
+       <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+         </svg>
+        </div><span id="sidebar-title" class="heading-font text-xl font-bold">StudyFlow</span>
+       </div>
+      </div>
+      <nav class="flex-1 p-4 overflow-y-auto scrollbar-thin">
+       <ul class="space-y-2">
+        <li><button onclick="navigateTo('dashboard')" class="sidebar-item active w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left" data-section="dashboard">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg><span>Dashboard</span> </button></li>
+        <li><button onclick="navigateTo('session')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left" data-section="session">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg><span>Focus Session</span> </button></li>
+        <li><button onclick="navigateTo('calendar')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left" data-section="calendar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg><span>Calendar</span> </button></li>
+        <li><button onclick="navigateTo('courses')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left" data-section="courses">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg><span>Courses</span> </button></li>
+        <li><button onclick="navigateTo('goals')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left" data-section="goals">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z" />
+          </svg><span>Goals</span> </button></li>
+        <li><button onclick="navigateTo('streaks')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left" data-section="streaks">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
+          </svg><span>Streaks</span> </button></li>
+        <li><button onclick="navigateTo('achievements')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left" data-section="achievements">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg><span>Achievements</span> </button></li>
+        <li><button onclick="navigateTo('distraction')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left" data-section="distraction">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+          </svg><span>Distraction Block</span> </button></li>
+        <li><button onclick="navigateTo('settings')" class="sidebar-item w-full flex items-center gap-3 px-4 py-3 rounded-xl text-left" data-section="settings">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg><span>Settings</span> </button></li>
+       </ul>
+      </nav>
+      <div class="p-4 border-t border-white/10"><button onclick="handleLogout()" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-red-400 hover:bg-red-500/20 transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+        </svg><span>Logout</span> </button>
+      </div>
+     </aside><!-- Main Content -->
+     <main id="main-content" class="flex-1 overflow-y-auto scrollbar-thin wallpaper-1"><!-- Dashboard Section -->
+      <section id="section-dashboard" class="p-6 space-y-6">
+       <header class="flex items-center justify-between">
+        <div>
+         <h1 id="welcome-text" class="heading-font text-3xl font-bold">Welcome back!</h1>
+         <p id="motivational-text" class="text-slate-400 mt-1">Stay focused, achieve greatness!</p>
+        </div>
+        <div class="flex items-center gap-4">
+         <div class="glass-card px-4 py-2 rounded-xl flex items-center gap-2"><span class="text-2xl streak-fire">🔥</span> <span id="current-streak" class="font-bold text-orange-400">0</span> <span class="text-slate-400 text-sm">day streak</span>
+         </div>
+         <div id="user-avatar" class="w-12 h-12 rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center font-bold text-lg cursor-pointer">
+          U
+         </div>
+        </div>
+       </header><!-- Stats Cards -->
+       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="glass-card rounded-2xl p-5">
+         <div class="flex items-center justify-between mb-3"><span class="text-slate-400 text-sm">Today's Study</span>
+          <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center">
+           <svg class="w-5 h-5 text-blue-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+           </svg>
+          </div>
+         </div>
+         <p id="today-hours" class="text-3xl font-bold">0h 0m</p>
+         <p class="text-green-400 text-sm mt-1">↑ Keep going!</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+         <div class="flex items-center justify-between mb-3"><span class="text-slate-400 text-sm">Weekly Total</span>
+          <div class="w-10 h-10 rounded-xl bg-purple-500/20 flex items-center justify-center">
+           <svg class="w-5 h-5 text-purple-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+           </svg>
+          </div>
+         </div>
+         <p id="weekly-hours" class="text-3xl font-bold">0h</p>
+         <p class="text-slate-400 text-sm mt-1">This week</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+         <div class="flex items-center justify-between mb-3"><span class="text-slate-400 text-sm">Goals Completed</span>
+          <div class="w-10 h-10 rounded-xl bg-green-500/20 flex items-center justify-center">
+           <svg class="w-5 h-5 text-green-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+           </svg>
+          </div>
+         </div>
+         <p id="goals-completed" class="text-3xl font-bold">0</p>
+         <p class="text-slate-400 text-sm mt-1">Total goals</p>
+        </div>
+        <div class="glass-card rounded-2xl p-5">
+         <div class="flex items-center justify-between mb-3"><span class="text-slate-400 text-sm">Subjects</span>
+          <div class="w-10 h-10 rounded-xl bg-orange-500/20 flex items-center justify-center">
+           <svg class="w-5 h-5 text-orange-400" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+           </svg>
+          </div>
+         </div>
+         <p id="subjects-count" class="text-3xl font-bold">0</p>
+         <p class="text-slate-400 text-sm mt-1">Active subjects</p>
+        </div>
+       </div><!-- Activity Graph & Quick Actions -->
+       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 glass-card rounded-2xl p-6">
+         <h3 class="text-lg font-semibold mb-4">Weekly Activity</h3>
+         <div id="activity-chart" class="h-48 flex items-end justify-between gap-2"><!-- Chart bars will be rendered here -->
+         </div>
+         <div class="flex justify-between mt-3 text-sm text-slate-400"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-lg font-semibold mb-4">Quick Start</h3><button onclick="navigateTo('session')" class="w-full mb-3 py-4 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 font-semibold hover:opacity-90 transition flex items-center justify-center gap-2">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg> Start Focus Session </button>
+         <div id="recent-subjects" class="space-y-2">
+          <p class="text-slate-400 text-sm">Add subjects to get started</p>
+         </div>
+        </div>
+       </div><!-- Progress Circle -->
+       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-lg font-semibold mb-4">Daily Progress</h3>
+         <div class="flex items-center justify-center">
+          <div class="relative">
+           <svg class="w-48 h-48 progress-ring"><circle cx="96" cy="96" r="80" stroke="rgba(255,255,255,0.1)" stroke-width="12" fill="none" /> <circle id="progress-circle" cx="96" cy="96" r="80" stroke="url(#progressGradient)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="502" stroke-dashoffset="502" /> <defs>
+             <lineargradient id="progressGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#6366f1" />
+              <stop offset="100%" style="stop-color:#a855f7" />
+             </lineargradient>
+            </defs>
+           </svg>
+           <div class="absolute inset-0 flex flex-col items-center justify-center"><span id="progress-percent" class="text-4xl font-bold">0%</span> <span class="text-slate-400 text-sm">of daily goal</span>
+           </div>
+          </div>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-lg font-semibold mb-4">Recent Sessions</h3>
+         <div id="recent-sessions" class="space-y-3 max-h-48 overflow-y-auto scrollbar-thin">
+          <p class="text-slate-400 text-center py-8">No sessions yet. Start studying!</p>
+         </div>
+        </div>
+       </div>
+      </section><!-- Focus Session Section -->
+      <section id="section-session" class="hidden p-6">
+       <div class="max-w-4xl mx-auto">
+        <div class="glass-card rounded-3xl p-8 text-center">
+         <h2 class="heading-font text-3xl font-bold mb-2">Focus Session</h2>
+         <p class="text-slate-400 mb-8">Deep focus mode with distraction blocking</p>
+         <div class="mb-8"><label class="block text-sm text-slate-300 mb-3">Select Subject</label> <select id="session-subject" class="w-full max-w-xs mx-auto px-4 py-3 rounded-xl bg-slate-800 border-2 border-indigo-500/50 text-white text-center hover:border-indigo-500 focus:border-indigo-500 focus:outline-none transition"> <option value="">-- Select a subject --</option> </select>
+         </div>
+         <div class="mb-8"><label class="block text-sm text-slate-300 mb-3">Focus Duration</label>
+          <div class="flex items-center justify-center gap-4"><button onclick="setFocusDuration(24)" class="focus-duration-btn px-4 py-2 rounded-xl bg-white/10 hover:bg-indigo-500/30 transition">24m</button> <button onclick="setFocusDuration(45)" class="focus-duration-btn px-4 py-2 rounded-xl bg-indigo-500/30 border border-indigo-500">45m</button> <button onclick="setFocusDuration(60)" class="focus-duration-btn px-4 py-2 rounded-xl bg-white/10 hover:bg-indigo-500/30 transition">60m</button>
+          </div>
+          <div class="mt-4"><input type="range" id="custom-duration" min="5" max="180" value="25" class="w-full max-w-md" oninput="updateCustomDuration(this.value)">
+           <p id="duration-display" class="text-indigo-400 mt-2">25 minutes</p>
+          </div>
+         </div>
+         <div class="flex items-center justify-center gap-8 mb-8"><label class="flex items-center gap-3 cursor-pointer"> <input type="checkbox" id="music-toggle" class="w-5 h-5 rounded border-white/20 bg-white/10 text-indigo-500 focus:ring-indigo-500" checked> <span class="flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+            </svg> Ambient Music </span> </label> <label class="flex items-center gap-3 cursor-pointer"> <input type="checkbox" id="distraction-block-toggle" class="w-5 h-5 rounded border-white/20 bg-white/10 text-indigo-500 focus:ring-indigo-500" checked> <span class="flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+            </svg> Distraction Block </span> </label>
+         </div><!-- Timer Display -->
+         <div id="timer-display" class="mb-8">
+          <div class="relative inline-block">
+           <svg class="progress-ring" viewBox="0 0 256 256" style="width: 256px; height: 256px;"><circle cx="128" cy="128" r="110" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="none" /> <circle id="timer-progress" cx="128" cy="128" r="110" stroke="url(#timerGradient)" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="691" stroke-dashoffset="0" /> <defs>
+             <lineargradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" style="stop-color:#6366f1" />
+              <stop offset="100%" style="stop-color:#a855f7" />
+             </lineargradient>
+            </defs>
+           </svg>
+           <div class="absolute inset-0 flex flex-col items-center justify-center"><span id="timer-time" class="heading-font text-6xl font-bold">25:00</span> <span id="timer-status" class="text-slate-400">Ready to start</span>
+           </div>
+          </div>
+         </div>
+         <div class="flex items-center justify-center gap-4"><button id="start-btn" onclick="startTimer()" class="px-8 py-4 rounded-xl bg-gradient-to-r from-green-500 to-emerald-600 font-semibold hover:opacity-90 transition flex items-center gap-2">
+           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+           </svg> Start </button> <button id="pause-btn" onclick="pauseTimer()" class="hidden px-8 py-4 rounded-xl bg-gradient-to-r from-yellow-500 to-orange-600 font-semibold hover:opacity-90 transition flex items-center gap-2">
+           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+           </svg> Pause </button> <button id="stop-btn" onclick="stopTimer()" class="hidden px-8 py-4 rounded-xl bg-gradient-to-r from-red-500 to-pink-600 font-semibold hover:opacity-90 transition flex items-center gap-2">
+           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
+           </svg> Stop </button> <button id="fullscreen-btn" onclick="toggleFullscreen()" class="px-6 py-4 rounded-xl bg-white/10 hover:bg-white/20 transition">
+           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+           </svg></button>
+         </div>
+        </div>
+       </div>
+      </section><!-- Calendar Section -->
+      <section id="section-calendar" class="hidden p-6">
+       <div class="glass-card rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-6">
+         <h2 class="heading-font text-2xl font-bold">Study Calendar</h2>
+         <div class="flex items-center gap-4"><button onclick="changeMonth(-1)" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition">
+           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+           </svg></button> <span id="calendar-month" class="text-lg font-semibold min-w-[150px] text-center">January 2025</span> <button onclick="changeMonth(1)" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 transition">
+           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+           </svg></button>
+         </div>
+        </div>
+        <div class="grid grid-cols-7 gap-2 mb-2 text-center text-sm text-slate-400">
+         <div>
+          Sun
+         </div>
+         <div>
+          Mon
+         </div>
+         <div>
+          Tue
+         </div>
+         <div>
+          Wed
+         </div>
+         <div>
+          Thu
+         </div>
+         <div>
+          Fri
+         </div>
+         <div>
+          Sat
+         </div>
+        </div>
+        <div id="calendar-grid" class="grid grid-cols-7 gap-2"><!-- Calendar days will be rendered here -->
+        </div>
+        <div class="mt-6 flex items-center justify-center gap-6 text-sm">
+         <div class="flex items-center gap-2">
+          <div class="w-4 h-4 rounded bg-indigo-500/30"></div><span class="text-slate-400">&lt; 1 hour</span>
+         </div>
+         <div class="flex items-center gap-2">
+          <div class="w-4 h-4 rounded bg-indigo-500/50"></div><span class="text-slate-400">1-2 hours</span>
+         </div>
+         <div class="flex items-center gap-2">
+          <div class="w-4 h-4 rounded bg-indigo-500/70"></div><span class="text-slate-400">2-4 hours</span>
+         </div>
+         <div class="flex items-center gap-2">
+          <div class="w-4 h-4 rounded bg-indigo-500"></div><span class="text-slate-400">4+ hours</span>
+         </div>
+        </div>
+       </div><!-- Heatmap -->
+       <div class="glass-card rounded-2xl p-6 mt-6">
+        <h3 class="text-lg font-semibold mb-4">Study Heatmap (Last 12 Weeks)</h3>
+        <div id="heatmap-container" class="overflow-x-auto">
+         <div id="heatmap" class="flex gap-1 min-w-max"><!-- Heatmap will be rendered here -->
+         </div>
+        </div>
+       </div>
+      </section><!-- Courses Section -->
+      <section id="section-courses" class="hidden p-6">
+       <div class="flex items-center justify-between mb-6">
+        <h2 class="heading-font text-2xl font-bold">Subjects &amp; Courses</h2><button onclick="showAddSubjectModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 font-semibold hover:opacity-90 transition flex items-center gap-2">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+         </svg> Add Subject </button>
+       </div>
+       <div id="subjects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="glass-card rounded-2xl p-6 border-2 border-dashed border-white/20 flex flex-col items-center justify-center min-h-[200px] cursor-pointer hover:border-indigo-500/50 transition" onclick="showAddSubjectModal()">
+         <svg class="w-12 h-12 text-slate-500 mb-2" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+         </svg>
+         <p class="text-slate-400">Add your first subject</p>
+        </div>
+       </div>
+      </section><!-- Goals Section -->
+      <section id="section-goals" class="hidden p-6">
+       <div class="flex items-center justify-between mb-6">
+        <h2 class="heading-font text-2xl font-bold">Study Goals</h2><button onclick="showAddGoalModal()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 font-semibold hover:opacity-90 transition flex items-center gap-2">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+         </svg> Add Goal </button>
+       </div>
+       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-lg font-semibold mb-4">Active Goals</h3>
+         <div id="active-goals" class="space-y-4">
+          <p class="text-slate-400 text-center py-8">No active goals. Create one to get started!</p>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-lg font-semibold mb-4">Completed Goals</h3>
+         <div id="completed-goals" class="space-y-4">
+          <p class="text-slate-400 text-center py-8">Complete your first goal to see it here!</p>
+         </div>
+        </div>
+       </div>
+      </section><!-- Streaks Section -->
+      <section id="section-streaks" class="hidden p-6">
+       <div class="glass-card rounded-2xl p-8 text-center mb-6">
+        <div class="text-8xl mb-4 animate-float">
+         🔥
+        </div>
+        <h2 class="heading-font text-4xl font-bold streak-fire mb-2"><span id="streak-count">0</span> Day Streak</h2>
+        <p class="text-slate-400">Keep studying daily to maintain your streak!</p>
+        <div class="flex items-center justify-center gap-8 mt-8">
+         <div class="text-center">
+          <p class="text-3xl font-bold text-purple-400" id="longest-streak">0</p>
+          <p class="text-slate-400 text-sm">Longest Streak</p>
+         </div>
+         <div class="text-center">
+          <p class="text-3xl font-bold text-blue-400" id="total-days">0</p>
+          <p class="text-slate-400 text-sm">Total Days Studied</p>
+         </div>
+         <div class="text-center">
+          <p class="text-3xl font-bold text-green-400" id="this-month-days">0</p>
+          <p class="text-slate-400 text-sm">Days This Month</p>
+         </div>
+        </div>
+       </div>
+       <div class="glass-card rounded-2xl p-6">
+        <h3 class="text-lg font-semibold mb-4">Streak Calendar</h3>
+        <div id="streak-calendar" class="grid grid-cols-7 gap-2"><!-- Streak calendar will be rendered here -->
+        </div>
+       </div>
+      </section><!-- Achievements Section -->
+      <section id="section-achievements" class="hidden p-6">
+       <h2 class="heading-font text-2xl font-bold mb-6">Achievements</h2>
+       <div id="achievements-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4"><!-- Achievements will be rendered here -->
+       </div>
+      </section><!-- Distraction Block Section -->
+      <section id="section-distraction" class="hidden p-6">
+       <h2 class="heading-font text-2xl font-bold mb-6">Distraction Control</h2>
+       <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-lg font-semibold mb-4">Blocked Keywords</h3>
+         <p class="text-slate-400 text-sm mb-4">Add keywords to block distracting searches during focus sessions</p>
+         <div class="flex gap-2 mb-4"><input type="text" id="block-keyword-input" class="flex-1 px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-indigo-500 focus:outline-none transition" placeholder="Enter keyword to block"> <button onclick="addBlockedKeyword()" class="px-4 py-3 rounded-xl bg-red-500 hover:bg-red-600 transition">
+           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+           </svg></button>
+         </div>
+         <div id="blocked-keywords-list" class="space-y-2 max-h-64 overflow-y-auto scrollbar-thin"><!-- Default blocked keywords -->
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-lg font-semibold mb-4">Quick Block Categories</h3>
+         <p class="text-slate-400 text-sm mb-4">One-click blocking for common distractions</p>
+         <div class="space-y-3"><button onclick="addCategoryKeywords('social')" class="w-full px-4 py-3 rounded-xl bg-white/10 hover:bg-red-500/30 transition flex items-center gap-3 text-left"> <span class="text-2xl">📱</span>
+           <div>
+            <p class="font-medium">Social Media</p>
+            <p class="text-slate-400 text-sm">Facebook, Instagram, TikTok, Twitter...</p>
+           </div></button> <button onclick="addCategoryKeywords('gaming')" class="w-full px-4 py-3 rounded-xl bg-white/10 hover:bg-red-500/30 transition flex items-center gap-3 text-left"> <span class="text-2xl">🎮</span>
+           <div>
+            <p class="font-medium">Gaming Sites</p>
+            <p class="text-slate-400 text-sm">Online games, gaming forums...</p>
+           </div></button> <button onclick="addCategoryKeywords('video')" class="w-full px-4 py-3 rounded-xl bg-white/10 hover:bg-red-500/30 transition flex items-center gap-3 text-left"> <span class="text-2xl">📺</span>
+           <div>
+            <p class="font-medium">Video Streaming</p>
+            <p class="text-slate-400 text-sm">YouTube, Netflix, Twitch...</p>
+           </div></button> <button onclick="addCategoryKeywords('adult')" class="w-full px-4 py-3 rounded-xl bg-white/10 hover:bg-red-500/30 transition flex items-center gap-3 text-left"> <span class="text-2xl">🔞</span>
+           <div>
+            <p class="font-medium">Adult Content</p>
+            <p class="text-slate-400 text-sm">Block adult/inappropriate sites</p>
+           </div></button> <button onclick="addCategoryKeywords('shopping')" class="w-full px-4 py-3 rounded-xl bg-white/10 hover:bg-red-500/30 transition flex items-center gap-3 text-left"> <span class="text-2xl">🛒</span>
+           <div>
+            <p class="font-medium">Shopping Sites</p>
+            <p class="text-slate-400 text-sm">Amazon, eBay, shopping...</p>
+           </div></button>
+         </div>
+        </div>
+       </div>
+       <div class="glass-card rounded-2xl p-6 mt-6">
+        <h3 class="text-lg font-semibold mb-4">Focus Mode Features</h3>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+         <div class="p-4 rounded-xl bg-white/5">
+          <div class="text-3xl mb-2">
+           🚫
+          </div>
+          <h4 class="font-medium mb-1">Tab Blocking</h4>
+          <p class="text-slate-400 text-sm">Prevents opening new browser tabs during focus sessions</p>
+         </div>
+         <div class="p-4 rounded-xl bg-white/5">
+          <div class="text-3xl mb-2">
+           🔍
+          </div>
+          <h4 class="font-medium mb-1">Search Filtering</h4>
+          <p class="text-slate-400 text-sm">Blocks searches containing distraction keywords</p>
+         </div>
+         <div class="p-4 rounded-xl bg-white/5">
+          <div class="text-3xl mb-2">
+           🎯
+          </div>
+          <h4 class="font-medium mb-1">Full Focus Mode</h4>
+          <p class="text-slate-400 text-sm">Fullscreen immersive study experience</p>
+         </div>
+        </div>
+       </div>
+      </section><!-- Settings Section -->
+      <section id="section-settings" class="hidden p-6">
+       <h2 class="heading-font text-2xl font-bold mb-6">Settings</h2>
+       <div class="space-y-6 max-w-2xl">
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-lg font-semibold mb-4">Appearance</h3>
+         <div class="mb-6"><label class="block text-sm text-slate-300 mb-3">Background Theme</label>
+          <div class="grid grid-cols-3 gap-3"><button onclick="setWallpaper(1)" class="wallpaper-btn h-20 rounded-xl wallpaper-1 border-2 border-transparent hover:border-indigo-500 transition"></button> <button onclick="setWallpaper(2)" class="wallpaper-btn h-20 rounded-xl wallpaper-2 border-2 border-transparent hover:border-indigo-500 transition"></button> <button onclick="setWallpaper(3)" class="wallpaper-btn h-20 rounded-xl wallpaper-3 border-2 border-transparent hover:border-indigo-500 transition"></button> <button onclick="setWallpaper(4)" class="wallpaper-btn h-20 rounded-xl wallpaper-4 border-2 border-transparent hover:border-indigo-500 transition"></button> <button onclick="setWallpaper(5)" class="wallpaper-btn h-20 rounded-xl wallpaper-5 border-2 border-transparent hover:border-indigo-500 transition"></button> <button onclick="setWallpaper(6)" class="wallpaper-btn h-20 rounded-xl wallpaper-6 border-2 border-transparent hover:border-indigo-500 transition"></button>
+          </div>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-lg font-semibold mb-4">Study Preferences</h3>
+         <div class="space-y-4">
+          <div><label class="block text-sm text-slate-300 mb-2">Daily Study Goal (hours)</label> <input type="range" id="daily-goal-setting" min="1" max="12" value="4" class="w-full" oninput="updateDailyGoal(this.value)">
+           <p id="daily-goal-display" class="text-indigo-400 mt-2">4 hours</p>
+          </div>
+          <div><label class="block text-sm text-slate-300 mb-2">Default Focus Duration (minutes)</label> <input type="range" id="default-duration-setting" min="15" max="120" value="25" class="w-full" oninput="updateDefaultDuration(this.value)">
+           <p id="default-duration-display" class="text-indigo-400 mt-2">25 minutes</p>
+          </div><label class="flex items-center justify-between cursor-pointer p-3 rounded-xl bg-white/5"> <span>Sound Effects</span> <input type="checkbox" id="sound-effects-toggle" class="w-5 h-5 rounded border-white/20 bg-white/10 text-indigo-500 focus:ring-indigo-500" checked> </label> <label class="flex items-center justify-between cursor-pointer p-3 rounded-xl bg-white/5"> <span>Auto-start Break Timer</span> <input type="checkbox" id="auto-break-toggle" class="w-5 h-5 rounded border-white/20 bg-white/10 text-indigo-500 focus:ring-indigo-500"> </label>
+         </div>
+        </div>
+        <div class="glass-card rounded-2xl p-6">
+         <h3 class="text-lg font-semibold mb-4">Data Management</h3>
+         <div class="space-y-3"><button onclick="exportData()" class="w-full px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 transition flex items-center justify-center gap-2">
+           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+           </svg> Export Study Data </button> <button onclick="showResetConfirm()" class="w-full px-4 py-3 rounded-xl bg-red-500/20 hover:bg-red-500/30 text-red-400 transition flex items-center justify-center gap-2">
+           <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+           </svg> Reset All Data </button>
+         </div>
+        </div>
+       </div>
+      </section>
+     </main>
+    </div>
+   </div><!-- Modals -->
+   <div id="modal-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4"><!-- Add Subject Modal -->
+    <div id="add-subject-modal" class="glass-card rounded-2xl p-6 w-full max-w-md hidden">
+     <h3 class="text-xl font-semibold mb-4">Add New Subject</h3>
+     <div class="space-y-4">
+      <div><label class="block text-sm text-slate-300 mb-2">Subject Name</label> <input type="text" id="new-subject-name" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-indigo-500 focus:outline-none transition" placeholder="e.g., Mathematics">
+      </div>
+      <div><label class="block text-sm text-slate-300 mb-2">Color</label>
+       <div class="flex gap-2 flex-wrap"><button onclick="selectSubjectColor('#ef4444')" class="subject-color-btn w-8 h-8 rounded-lg bg-red-500 border-2 border-transparent"></button> <button onclick="selectSubjectColor('#f97316')" class="subject-color-btn w-8 h-8 rounded-lg bg-orange-500 border-2 border-transparent"></button> <button onclick="selectSubjectColor('#eab308')" class="subject-color-btn w-8 h-8 rounded-lg bg-yellow-500 border-2 border-transparent"></button> <button onclick="selectSubjectColor('#22c55e')" class="subject-color-btn w-8 h-8 rounded-lg bg-green-500 border-2 border-transparent"></button> <button onclick="selectSubjectColor('#06b6d4')" class="subject-color-btn w-8 h-8 rounded-lg bg-cyan-500 border-2 border-transparent"></button> <button onclick="selectSubjectColor('#3b82f6')" class="subject-color-btn w-8 h-8 rounded-lg bg-blue-500 border-2 border-transparent"></button> <button onclick="selectSubjectColor('#8b5cf6')" class="subject-color-btn w-8 h-8 rounded-lg bg-violet-500 border-2 border-transparent"></button> <button onclick="selectSubjectColor('#ec4899')" class="subject-color-btn w-8 h-8 rounded-lg bg-pink-500 border-2 border-transparent"></button>
+       </div>
+      </div>
+      <div><label class="block text-sm text-slate-300 mb-2">Icon</label>
+       <div class="flex gap-2 flex-wrap"><button onclick="selectSubjectIcon('📚')" class="subject-icon-btn px-3 py-2 rounded-lg bg-white/10 text-xl">📚</button> <button onclick="selectSubjectIcon('🧮')" class="subject-icon-btn px-3 py-2 rounded-lg bg-white/10 text-xl">🧮</button> <button onclick="selectSubjectIcon('🔬')" class="subject-icon-btn px-3 py-2 rounded-lg bg-white/10 text-xl">🔬</button> <button onclick="selectSubjectIcon('🌍')" class="subject-icon-btn px-3 py-2 rounded-lg bg-white/10 text-xl">🌍</button> <button onclick="selectSubjectIcon('💻')" class="subject-icon-btn px-3 py-2 rounded-lg bg-white/10 text-xl">💻</button> <button onclick="selectSubjectIcon('🎨')" class="subject-icon-btn px-3 py-2 rounded-lg bg-white/10 text-xl">🎨</button> <button onclick="selectSubjectIcon('🎵')" class="subject-icon-btn px-3 py-2 rounded-lg bg-white/10 text-xl">🎵</button> <button onclick="selectSubjectIcon('📖')" class="subject-icon-btn px-3 py-2 rounded-lg bg-white/10 text-xl">📖</button>
+       </div>
+      </div>
+     </div>
+     <div class="flex gap-3 mt-6"><button onclick="closeModal()" class="flex-1 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">Cancel</button> <button onclick="saveSubject()" class="flex-1 px-4 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:opacity-90 transition">Save</button>
+     </div>
+    </div><!-- Add Goal Modal -->
+    <div id="add-goal-modal" class="glass-card rounded-2xl p-6 w-full max-w-md hidden">
+     <h3 class="text-xl font-semibold mb-4">Create New Goal</h3>
+     <div class="space-y-4">
+      <div><label class="block text-sm text-slate-300 mb-2">Goal Title</label> <input type="text" id="new-goal-title" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-indigo-500 focus:outline-none transition" placeholder="e.g., Complete Math Course">
+      </div>
+      <div><label class="block text-sm text-slate-300 mb-2">Target Hours</label> <input type="number" id="new-goal-hours" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-indigo-500 focus:outline-none transition" placeholder="e.g., 50" min="1">
+      </div>
+      <div><label class="block text-sm text-slate-300 mb-2">Subject (Optional)</label> <select id="new-goal-subject" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-indigo-500 focus:outline-none transition"> <option value="">-- Any Subject --</option> </select>
+      </div>
+      <div><label class="block text-sm text-slate-300 mb-2">Deadline</label> <input type="date" id="new-goal-deadline" class="w-full px-4 py-3 rounded-xl bg-white/10 border border-white/20 focus:border-indigo-500 focus:outline-none transition">
+      </div>
+     </div>
+     <div class="flex gap-3 mt-6"><button onclick="closeModal()" class="flex-1 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">Cancel</button> <button onclick="saveGoal()" class="flex-1 px-4 py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-purple-600 hover:opacity-90 transition">Create Goal</button>
+     </div>
+    </div><!-- Reset Confirm Modal -->
+    <div id="reset-confirm-modal" class="glass-card rounded-2xl p-6 w-full max-w-md hidden">
+     <div class="text-center">
+      <div class="text-5xl mb-4">
+       ⚠️
+      </div>
+      <h3 class="text-xl font-semibold mb-2">Reset All Data?</h3>
+      <p class="text-slate-400 mb-6">This will permanently delete all your study data, subjects, goals, and settings. This action cannot be undone.</p>
+     </div>
+     <div class="flex gap-3"><button onclick="closeModal()" class="flex-1 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 transition">Cancel</button> <button onclick="resetAllData()" class="flex-1 px-4 py-3 rounded-xl bg-red-500 hover:bg-red-600 transition">Reset Everything</button>
+     </div>
+    </div>
+   </div><!-- Focus Mode Fullscreen -->
+   <div id="focus-fullscreen" class="fixed inset-0 z-[100] hidden wallpaper-3">
+    <div class="h-full flex flex-col items-center justify-center p-8"><button onclick="exitFullscreenFocus()" class="absolute top-6 right-6 p-3 rounded-xl bg-white/10 hover:bg-white/20 transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24">
+       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+     <div class="text-center">
+      <p id="fullscreen-subject" class="text-2xl font-semibold text-indigo-300 mb-4 bg-indigo-500/20 py-2 px-4 rounded-lg inline-block">Focus Session</p>
+      <div class="relative inline-block mb-8">
+       <svg class="w-80 h-80 progress-ring"><circle cx="160" cy="160" r="140" stroke="rgba(255,255,255,0.1)" stroke-width="12" fill="none" /> <circle id="fullscreen-timer-progress" cx="160" cy="160" r="140" stroke="url(#fullscreenGradient)" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="879" stroke-dashoffset="0" /> <defs>
+         <lineargradient id="fullscreenGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" style="stop-color:#6366f1" />
+          <stop offset="100%" style="stop-color:#a855f7" />
+         </lineargradient>
+        </defs>
+       </svg>
+       <div class="absolute inset-0 flex flex-col items-center justify-center"><span id="fullscreen-timer" class="heading-font text-8xl font-bold">25:00</span> <span id="fullscreen-status" class="text-slate-400 text-xl mt-2">Focus Time</span>
+       </div>
+      </div>
+      <div class="flex items-center justify-center gap-4"><button onclick="pauseTimer()" id="fullscreen-pause-btn" class="px-8 py-4 rounded-xl bg-gradient-to-r from-yellow-500 to-orange-600 font-semibold hover:opacity-90 transition">Pause</button> <button onclick="stopTimer()" class="px-8 py-4 rounded-xl bg-gradient-to-r from-red-500 to-pink-600 font-semibold hover:opacity-90 transition">End Session</button>
+      </div>
+      <p class="text-slate-500 mt-8 text-sm">Press ESC to exit fullscreen (session will continue)</p>
+     </div>
+    </div><!-- Distraction Warning Overlay -->
+    <div id="distraction-warning" class="hidden fixed inset-0 bg-red-900/90 backdrop-blur-md z-[101] flex items-center justify-center">
+     <div class="text-center p-8">
+      <div class="text-8xl mb-4">
+       🚫
+      </div>
+      <h2 class="heading-font text-4xl font-bold mb-4">Stay Focused!</h2>
+      <p class="text-xl text-slate-300 mb-8">You're in a focus session. Distractions are blocked.</p><button onclick="hideDistractionWarning()" class="px-8 py-4 rounded-xl bg-white/20 hover:bg-white/30 transition text-xl">Return to Study</button>
+     </div>
+    </div>
+   </div><!-- Toast Notification -->
+   <div id="toast" class="fixed bottom-6 right-6 glass-card rounded-xl px-6 py-4 transform translate-y-20 opacity-0 transition-all duration-300 z-[200]">
+    <p id="toast-message">Notification</p>
+   </div>
+  </div>
+    <script src="js/script.js"></script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cf354c2d0e3c08d',t:'MTc3MTMxMDgyMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

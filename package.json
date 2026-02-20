@@ -1,0 +1,14 @@
+{
+  "name": "studyflow-backend",
+  "version": "1.0.0",
+  "description": "Minimal backend for Studyflow",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
