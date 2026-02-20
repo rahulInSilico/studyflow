@@ -104,3 +104,7 @@ Found a bug? Want to improve it? Feel free to fork and submit a PR.
 ## License
 
 MIT - Use it however you want.
+
+## Author
+
+**rahulinsilico** - Creator and Maintainer
